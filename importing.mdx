@@ -39,12 +39,12 @@ make sure the columns were read correctly.
 The customer and job address template uses these columns, in order:
 
 `name`, `email`, `mobile`, `home_phone`, `apt`, `street`, `city`, `postcode`,
-`country`, `notes`, `company`, `next_inspection_date`, `reference`
+`country`, `notes`, `company`, `next_inspection_date`, `reference`, `county`
 
-The last column, `reference`, is the optional **Unique Reference** and is
-imported for both customers and job addresses. The customer-only columns
-(`notes`, `company` and `next_inspection_date`) are ignored when you import job
-addresses.
+`reference` is the optional **Unique Reference** and is imported for both
+customers and job addresses. `county` is optional and comes last, so older
+templates without it still import. The customer-only columns (`notes`, `company`
+and `next_inspection_date`) are ignored when you import job addresses.
 
 ## Import appliances
 
