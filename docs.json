@@ -16,7 +16,7 @@
       },
       {
         "group": "Everyday work",
-        "pages": ["customers", "job-addresses", "jobs", "calendar"]
+        "pages": ["customers", "job-addresses", "jobs", "calendar", "online-bookings"]
       },
       {
         "group": "Certificates",
