@@ -24,7 +24,8 @@
           "certificates/index",
           "certificates/homeowner-walkthrough",
           "certificates/types",
-          "certificates/send"
+          "certificates/send",
+          "certificates/approval"
         ]
       },
       {

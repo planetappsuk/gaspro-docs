@@ -1,0 +1,126 @@
+---
+title: "Certificate approval"
+description: "Send certificates to an approver for checking before they go to your customer."
+---
+
+Certificate approval adds a checking step before a certificate is emailed to a
+customer. Engineers submit the certificate to your chosen approvers. An approver
+reviews it, then sends it to the customer.
+
+This is useful if you want a manager or office team to check certificates before
+they leave the business.
+
+<Note>
+  Certificate approval applies to certificates only. Invoices, quotes and
+  estimates are not affected.
+</Note>
+
+## How it works
+
+1. An engineer finishes a certificate and selects **Send for Approval**.
+2. The certificate goes to your approval queue. Approvers get a push
+   notification and an email.
+3. An approver opens the certificate, checks the PDF, and can edit it if
+   something needs correcting.
+4. The approver selects **Send** or **Send to Client**, checks the email, and
+   sends it to the customer.
+5. GasPro records who sent the certificate and when.
+
+Anyone without approval permission cannot send the certificate, share it, or
+bulk download it while approval is on.
+
+## Turn on certificate approval
+
+Only the main account user can change this setting.
+
+<Tabs>
+  <Tab title="Mobile">
+    1. Open **Settings → Manage Users**.
+    2. Turn on **Require approval before sending certificates**.
+  </Tab>
+
+  <Tab title="Desktop">
+    1. Open **Manage Users** in the sidebar.
+    2. Turn on **Require approval before sending certificates**.
+  </Tab>
+</Tabs>
+
+The account owner is always an approver.
+
+## Choose your approvers
+
+Approvers are team members with the **Can Approve and Send Certificates**
+permission.
+
+<Tabs>
+  <Tab title="Mobile">
+    1. Open **Settings → Manage Users**.
+    2. Tap the team member.
+    3. Under **Permissions**, turn on **Can Approve and Send Certificates**.
+    4. Tap **Save Permissions**.
+  </Tab>
+
+  <Tab title="Desktop">
+    1. Open **Manage Users** in the sidebar.
+    2. Open the team member.
+    3. Under **User Permissions**, tick **Can Approve and Send Certificates**.
+    4. Select **Save Changes**.
+  </Tab>
+</Tabs>
+
+<Tip>
+  You can have more than one approver. Any approver can pick up a certificate
+  from the queue and send it. This keeps things moving when someone is away.
+</Tip>
+
+## What engineers see
+
+When approval is on, an engineer without approval permission:
+
+- Sees **Send for Approval** instead of the normal email screen.
+- Cannot choose the customer or add CC and BCC recipients. The certificate goes
+  to the customer on the certificate once an approver sends it.
+- Can still edit the certificate while it is waiting for approval. The approver
+  sees the latest version.
+- Cannot use **Share** on mobile or bulk download on desktop.
+- Sees **Awaiting approval** on the certificate until it has been sent.
+
+## What approvers see
+
+Approvers get a push notification and an email when a certificate is waiting.
+The certificate appears in the approval queue.
+
+<Tabs>
+  <Tab title="Mobile">
+    Open **Dashboard → Certificates** and select the **Approval** tab. Open the
+    certificate, check it, then tap **Send**.
+  </Tab>
+
+  <Tab title="Desktop">
+    Open **Certificates** in the sidebar. Use the **Approval** filter, or select
+    **Review** on the awaiting approval banner. Open the certificate, check it,
+    then select **Send to Client**.
+  </Tab>
+</Tabs>
+
+The send screen opens with the customer's email, subject and the engineer's
+draft message. The approver can change these before sending.
+
+After sending, the certificate shows **Sent by [name] on [date and time]**.
+
+## Re-sending
+
+Approvers can send a certificate more than once. If a certificate has already
+been sent, GasPro shows who sent it and when, so you can check before emailing
+the customer again.
+
+## Turn off certificate approval
+
+Turn the switch off in **Manage Users**. Engineers can send certificates
+directly again. Certificates already waiting for approval stay in the queue
+until an approver sends them.
+
+## Related pages
+
+- [Team members](/team)
+- [Sending certificates](/certificates/send)
