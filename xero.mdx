@@ -1,0 +1,193 @@
+---
+title: "Xero"
+description: "Export GasPro customers and invoices as files you can import into Xero."
+---
+
+GasPro can export your customers and sales invoices as CSV files formatted for
+Xero's importer. This is a **manual export and import**: it does not connect to
+Xero and nothing syncs automatically. You choose when to export and when to
+import the files into Xero.
+
+<Note>
+  Looking for automatic two-way syncing? GasPro's QuickBooks integration syncs
+  customers and invoices in the background. Xero uses the CSV import process
+  described on this page. See [QuickBooks](/quickbooks).
+</Note>
+
+## Before you start
+
+- You need access to **Contacts** and **Sales invoices** in Xero.
+- Exporting from the desktop app is easiest because you can save the file and
+  upload it straight to Xero. The mobile app can export too, then share the file
+  to a computer.
+- Import the **customers file first**, then the invoices file. Xero matches
+  invoices to contacts by name, and the customers file keeps addresses and phone
+  numbers complete.
+
+## Export from GasPro
+
+<Tabs>
+  <Tab title="Desktop">
+    1. Open **Settings → Integrations**.
+    2. Find the **Xero** card.
+    3. To export only some invoices, choose an **Invoice date from** and
+       **Invoice date to**.
+    4. Select **Customers CSV** or **Invoices CSV**. The file downloads to your
+       computer.
+    5. Repeat for the other file if you need both.
+  </Tab>
+  <Tab title="Mobile">
+    1. Open **Settings → Integrations**.
+    2. Find the **Xero** card.
+    3. Tap **Customers CSV** or **Invoices CSV**.
+    4. Save the file or share it to your computer or email.
+    5. Repeat for the other file if you need both.
+  </Tab>
+</Tabs>
+
+<Tip>
+  The desktop app can export a date range. If your invoices file is too large
+  for Xero, export one year or one quarter at a time from the desktop app.
+</Tip>
+
+## Import customers into Xero
+
+<Steps>
+  <Step title="Open your contacts">
+    In Xero, go to **Contacts → All contacts**.
+  </Step>
+  <Step title="Start the import">
+    Choose **Import** and upload the customers CSV file.
+  </Step>
+  <Step title="Keep the headings">
+    Do not rename, reorder or remove the column headings. Xero uses them to map
+    the data. If you edit the file in a spreadsheet, save it as a CSV again.
+  </Step>
+  <Step title="Choose update behaviour">
+    If you are adding new customers, either option is fine. If you are updating
+    existing contacts, choose **Be ignored** so blank cells do not delete
+    details already in Xero.
+  </Step>
+  <Step title="Review the result">
+    Check a few contacts after importing, especially names, email addresses and
+    postal addresses.
+  </Step>
+</Steps>
+
+## Import invoices into Xero
+
+<Steps>
+  <Step title="Open your sales invoices">
+    In Xero, go to **Business → Invoices** (some versions call this **Sales →
+    Invoices**).
+  </Step>
+  <Step title="Start the import">
+    Choose **Import** and upload the invoices CSV file.
+  </Step>
+  <Step title="Ignore invoice address details">
+    Choose **No, ignore all address details**. GasPro exports addresses in the
+    customers file, not in the invoices file.
+  </Step>
+  <Step title="Set UnitAmount to Tax Exclusive">
+    GasPro line amounts exclude VAT. Leave **UnitAmount** set to **Tax
+    Exclusive**.
+  </Step>
+  <Step title="Review the draft invoices">
+    Xero imports invoices as drafts. Check the contact, dates, line items and
+    totals, then approve the invoices in Xero when you are happy with them.
+  </Step>
+</Steps>
+
+<Warning>
+  Do not import the same invoices twice. Xero can create duplicate invoices if
+  the same invoice numbers are imported again. Import each date range once.
+</Warning>
+
+## What the files contain
+
+**Customers CSV**
+
+| Xero field | GasPro data |
+| --- | --- |
+| Contact name | Customer name. Duplicate names get a postcode or email suffix. |
+| Email address | Customer email |
+| Postal address | Customer address |
+| Phone and mobile | Customer home phone and mobile |
+
+**Invoices CSV**
+
+Each line item is one row. Rows with the same invoice number are grouped into
+one invoice by Xero.
+
+| Xero field | GasPro data |
+| --- | --- |
+| Contact name and email | Customer name and email |
+| Invoice number | GasPro invoice number. Duplicate numbers get a suffix. |
+| Invoice and due dates | Issued and due dates in UK format (`dd/mm/yyyy`) |
+| Description | Line item description, or the item name if there is no description |
+| Quantity and unit amount | Line quantity and price excluding VAT |
+| Discount | Invoice discount, converted to a percentage |
+| Account code | `200` (Sales) |
+| Tax type | `20% (VAT on Income)`, `5% (VAT on Income)` or `0% (Zero Rated)` |
+| Currency | GBP |
+
+Quotes and estimates are not included, and cancelled or declined invoices are
+skipped. Invoices without a customer or without line items are also skipped.
+
+## How GasPro prepares the files
+
+Xero matches records by name and number, so GasPro makes them unique before
+exporting:
+
+- Two customers with the same name get a postcode or email suffix, for example
+  `John Smith (M1 1AE)`. The same name is used in the invoices file so the rows
+  match.
+- Duplicate invoice numbers get a suffix, for example `1001` and `1001-2`.
+- Descriptions are limited to 4,000 characters per line.
+
+## Limits
+
+- Xero accepts up to **1,000 contacts** per file.
+- Xero handles around **500 invoices** per import. If you have more, export a
+  date range from the desktop app and import each range separately.
+- Xero accepts `.csv` and `.txt` files. The files downloaded from GasPro are
+  CSV.
+
+## After importing
+
+- Xero creates the invoices as **drafts**. Approve them in Xero when you have
+  checked them.
+- Payments are not imported. Record or reconcile payments in Xero.
+- GasPro does not import anything back from Xero. Changes made in Xero stay in
+  Xero.
+
+## Troubleshooting
+
+**Xero says a required column is missing**
+
+Download the file from GasPro again and import it without changing the column
+headings.
+
+**Xero cannot find a tax rate**
+
+GasPro uses the standard UK Xero rates: `20% (VAT on Income)`,
+`5% (VAT on Income)` and `0% (Zero Rated)`. If your Xero organisation uses
+custom tax rate names, contact support.
+
+**Xero cannot find account code 200**
+
+GasPro uses account code `200` (Sales) from Xero's standard UK chart of
+accounts. If your Xero chart uses a different sales code, contact support.
+
+**The import is slow or fails**
+
+The file is probably too large. Export a date range from the desktop app and
+import each range separately.
+
+**A customer appears twice in Xero**
+
+Xero matches contacts by name. Check the spelling in GasPro and in Xero. If two
+GasPro customers genuinely share a name, the export adds a suffix to keep them
+apart.
+
+Still stuck? [Contact GasPro support](https://www.gasproapp.co.uk/contact).

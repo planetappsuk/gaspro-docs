@@ -38,7 +38,7 @@
       },
       {
         "group": "Account",
-        "pages": ["team", "settings", "subscription", "quickbooks"]
+        "pages": ["team", "settings", "subscription", "quickbooks", "xero"]
       },
       {
         "group": "Help",
